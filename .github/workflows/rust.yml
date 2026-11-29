@@ -2,6 +2,10 @@ name: Rust
 
 on:
   workflow_call:
+    inputs:
+      apt-packages:
+        type: string
+        default: ""
 
 env:
   CARGO_TERM_COLOR: always
@@ -14,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - if: inputs.apt-packages != ''
+        env:
+          PACKAGES: ${{ inputs.apt-packages }}
+        run: sudo apt-get update && sudo apt-get install -y $PACKAGES
       - run: rustup update stable --no-self-update
       - uses: actions/cache@v4
         with:
