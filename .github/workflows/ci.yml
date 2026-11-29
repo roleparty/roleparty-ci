@@ -1,0 +1,9 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  commits:
+    uses: ./.github/workflows/conventional-commits.yml
